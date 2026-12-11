@@ -40,10 +40,11 @@ export function AwardCategories({ onOpenRegistration }: AwardCategoriesProps) {
             {AWARD_TRACKS.map((track) => {
               const active = track.id === selectedTrackId;
               return (
-                <button
+                <motion.button
                   key={track.id}
+                  whileTap={{ scale: 0.95 }}
                   onClick={() => setSelectedTrackId(track.id)}
-                  className="relative rounded-full px-5 py-2.5 text-xs font-semibold tracking-wide transition-colors cursor-pointer sm:text-sm"
+                  className="relative rounded-full px-4 py-2 text-xs font-semibold tracking-wide transition-colors cursor-pointer sm:px-5 sm:py-2.5 sm:text-sm"
                 >
                   {active && (
                     <motion.span
@@ -59,7 +60,7 @@ export function AwardCategories({ onOpenRegistration }: AwardCategoriesProps) {
                   >
                     {track.label}
                   </span>
-                </button>
+                </motion.button>
               );
             })}
           </div>
@@ -112,13 +113,14 @@ export function AwardCategories({ onOpenRegistration }: AwardCategoriesProps) {
                       </div>
                     </div>
 
-                    <button
+                    <motion.button
+                      whileTap={{ scale: 0.96 }}
                       onClick={() => onOpenRegistration("nomination", cat.title)}
                       className="mt-6 flex w-full items-center justify-between rounded-xl border border-[#e6e2d8] bg-[#f8f7f3] px-3.5 py-2.5 text-xs font-bold text-[#111622] transition-all hover:border-[#b8861e] hover:bg-[#111622] hover:text-white cursor-pointer"
                     >
                       <span>Nominate in Category</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
-                    </button>
+                    </motion.button>
                   </SpotlightCard>
                 </motion.div>
               ))}

@@ -61,8 +61,9 @@ export function SpeakersAndAgenda({ onOpenRegistration }: SpeakersAndAgendaProps
               ).map((tab) => {
                 const active = groupFilter === tab.id;
                 return (
-                  <button
+                  <motion.button
                     key={tab.id}
+                    whileTap={{ scale: 0.95 }}
                     onClick={() => setGroupFilter(tab.id)}
                     className="relative rounded-full px-4 py-2 text-xs font-semibold transition-colors cursor-pointer"
                   >
@@ -80,7 +81,7 @@ export function SpeakersAndAgenda({ onOpenRegistration }: SpeakersAndAgendaProps
                     >
                       {tab.label}
                     </span>
-                  </button>
+                  </motion.button>
                 );
               })}
             </div>
@@ -248,7 +249,8 @@ export function SpeakersAndAgenda({ onOpenRegistration }: SpeakersAndAgendaProps
                     </ul>
                   </div>
 
-                  <button
+                  <motion.button
+                    whileTap={{ scale: 0.96 }}
                     onClick={() => onOpenRegistration(tier.mode, tier.name)}
                     className={`mt-8 flex w-full items-center justify-center gap-2 rounded-full py-3.5 text-xs font-bold tracking-wide transition-all cursor-pointer ${
                       tier.featured
@@ -257,7 +259,7 @@ export function SpeakersAndAgenda({ onOpenRegistration }: SpeakersAndAgendaProps
                     }`}
                   >
                     Request {tier.name} <ArrowRight className="h-4 w-4" />
-                  </button>
+                  </motion.button>
                 </div>
               </StageReveal>
             ))}

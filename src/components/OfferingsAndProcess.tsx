@@ -160,10 +160,10 @@ export function OfferingsAndProcess({ onOpenRegistration }: OfferingsAndProcessP
               {PROCESS_STEPS.map((item, idx) => (
                 <motion.div
                   key={item.step}
-                  initial={{ opacity: 0, x: 18 }}
+                  initial={{ opacity: 0, x: 14 }}
                   whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, amount: 0.35 }}
-                  transition={{ duration: 0.6, delay: idx * 0.12, ease: LUXURY_EASE }}
+                  viewport={{ once: true, amount: "some" }}
+                  transition={{ duration: 0.5, delay: idx * 0.1, ease: LUXURY_EASE }}
                   className="relative"
                 >
                   <span className="font-mono-tech absolute -left-[34px] sm:-left-[42px] top-0.5 flex h-6 w-6 items-center justify-center rounded-full border border-[#b8861e] bg-white text-[10px] font-bold text-[#9a6c10] shadow-sm">

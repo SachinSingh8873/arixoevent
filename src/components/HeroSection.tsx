@@ -37,18 +37,27 @@ export function HeroSection({ onOpenRegistration }: HeroSectionProps) {
   });
   const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "14%"]);
 
-  // 3D Interactive Tilt for the Stage Pass Card
+  // 3D Interactive Tilt for the Stage Pass Card (Mouse + Touch)
   const cardRotateX = useMotionValue(0);
   const cardRotateY = useMotionValue(0);
   const smoothRotateX = useSpring(cardRotateX, { stiffness: 180, damping: 20 });
   const smoothRotateY = useSpring(cardRotateY, { stiffness: 180, damping: 20 });
 
-  function handleCardMove(e: React.MouseEvent<HTMLDivElement>) {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width - 0.5;
-    const py = (e.clientY - rect.top) / rect.height - 0.5;
+  function updateTilt(clientX: number, clientY: number, el: HTMLDivElement) {
+    const rect = el.getBoundingClientRect();
+    const px = (clientX - rect.left) / rect.width - 0.5;
+    const py = (clientY - rect.top) / rect.height - 0.5;
     cardRotateX.set(-py * 10);
     cardRotateY.set(px * 12);
+  }
+
+  function handleCardMove(e: React.MouseEvent<HTMLDivElement>) {
+    updateTilt(e.clientX, e.clientY, e.currentTarget);
+  }
+
+  function handleCardTouch(e: React.TouchEvent<HTMLDivElement>) {
+    const touch = e.touches[0];
+    if (touch) updateTilt(touch.clientX, touch.clientY, e.currentTarget);
   }
 
   function handleCardLeave() {
@@ -60,33 +69,34 @@ export function HeroSection({ onOpenRegistration }: HeroSectionProps) {
     <section
       id="top"
       ref={heroRef}
-      className="relative overflow-hidden bg-white pt-32 pb-20 lg:pt-40 lg:pb-28 flex items-center"
+      className="relative overflow-hidden bg-white pt-32 pb-16 lg:pt-40 lg:pb-28 flex items-center"
     >
       {/* Subtle White Architectural Grid & Soft Champagne Aura */}
       <div className="pointer-events-none absolute inset-0 z-0 bg-stage-grid opacity-80" />
       <motion.div
         style={{ y: bgY }}
-        animate={{ opacity: [0.45, 0.7, 0.45], scale: [1, 1.05, 1] }}
-        transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute -top-28 right-0 h-[520px] w-[720px] rounded-full bg-radial from-[#f5ebd1]/80 via-[#f8f7f3]/40 to-transparent blur-3xl"
+        animate={{ opacity: [0.45, 0.72, 0.45], scale: [1, 1.05, 1] }}
+        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+        className="pointer-events-none absolute -top-28 right-0 h-[440px] w-[620px] rounded-full bg-radial from-[#f5ebd1]/85 via-[#f8f7f3]/45 to-transparent blur-3xl lg:h-[520px] lg:w-[720px]"
       />
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-12">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Editorial Column */}
           <div className="lg:col-span-7">
             {/* Edition Switcher Pill */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: LUXURY_EASE }}
-              className="mb-7 inline-flex items-center gap-1.5 rounded-full border border-[#e6e2d8] bg-[#f8f7f3] p-1.5 shadow-xs"
+              transition={{ duration: 0.55, ease: LUXURY_EASE }}
+              className="mb-6 inline-flex flex-wrap items-center gap-1.5 rounded-full border border-[#e6e2d8] bg-[#f8f7f3] p-1.5 shadow-xs"
             >
               {SUMMIT_EDITIONS.map((item, idx) => {
                 const active = editionIdx === idx;
                 return (
-                  <button
+                  <motion.button
                     key={item.id}
+                    whileTap={{ scale: 0.96 }}
                     onClick={() => setEditionIdx(idx)}
                     className="relative rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer"
                   >
@@ -105,19 +115,19 @@ export function HeroSection({ onOpenRegistration }: HeroSectionProps) {
                       <MapPin className="h-3 w-3 text-[#b8861e]" />
                       {item.city} · {item.dateLabel}
                     </span>
-                  </button>
+                  </motion.button>
                 );
               })}
             </motion.div>
 
-            {/* Kinetic Headline */}
+            {/* Kinetic Headline (GPU transform + opacity only) */}
             <AnimatePresence mode="wait">
               <motion.div
                 key={edition.id}
-                initial={{ opacity: 0, y: 18, filter: "blur(5px)" }}
-                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                exit={{ opacity: 0, y: -14, filter: "blur(4px)" }}
-                transition={{ duration: 0.48, ease: LUXURY_EASE }}
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -14 }}
+                transition={{ duration: 0.45, ease: LUXURY_EASE }}
               >
                 <p className="font-mono-tech mb-3 text-xs uppercase tracking-[0.26em] text-[#9a6c10]">
                   {edition.badge}
@@ -128,7 +138,7 @@ export function HeroSection({ onOpenRegistration }: HeroSectionProps) {
                     {edition.headline.split(" ").slice(5).join(" ")}
                   </span>
                 </h1>
-                <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#4b5565] sm:text-lg">
+                <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#4b5565] sm:text-lg">
                   {edition.subheadline}
                 </p>
               </motion.div>
@@ -138,8 +148,8 @@ export function HeroSection({ onOpenRegistration }: HeroSectionProps) {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.18, ease: LUXURY_EASE }}
-              className="mt-9 flex flex-wrap items-center gap-4"
+              transition={{ duration: 0.6, delay: 0.15, ease: LUXURY_EASE }}
+              className="mt-8 flex flex-wrap items-center gap-3.5"
             >
               <MagneticButton onClick={() => onOpenRegistration("nomination")} variant="primary">
                 <Award className="h-4 w-4" />
@@ -149,22 +159,23 @@ export function HeroSection({ onOpenRegistration }: HeroSectionProps) {
               <MagneticButton onClick={() => onOpenRegistration("delegate")} variant="ghost">
                 Reserve Delegate Pass
               </MagneticButton>
-              <a
+              <motion.a
+                whileTap={{ scale: 0.96 }}
                 href={getWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-[#128C7E]/30 bg-[#128C7E]/8 px-5 py-3.5 text-xs font-bold text-[#0f766e] transition-colors hover:bg-[#128C7E] hover:text-white"
               >
                 Chat on WhatsApp
-              </a>
+              </motion.a>
             </motion.div>
 
             {/* Trust Micro-Bar */}
             <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.75, delay: 0.32 }}
-              className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-[#e6e2d8] pt-6 text-xs font-medium text-[#4b5565]"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.28, ease: LUXURY_EASE }}
+              className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-[#e6e2d8] pt-6 text-xs font-medium text-[#4b5565]"
             >
               <div className="flex items-center gap-2">
                 <ShieldCheck className="h-4 w-4 text-[#b8861e]" />
@@ -181,19 +192,23 @@ export function HeroSection({ onOpenRegistration }: HeroSectionProps) {
             </motion.div>
           </div>
 
-          {/* Right 3D Interactive Summit Pass Card */}
+          {/* Right 3D Interactive Summit Pass Card with gentle mobile float + touch tilt */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+            initial={{ opacity: 0, scale: 0.95, y: 22 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.16, ease: LUXURY_EASE }}
+            transition={{ duration: 0.7, delay: 0.14, ease: LUXURY_EASE }}
             className="lg:col-span-5"
             style={{ perspective: 1100 }}
           >
             <motion.div
+              animate={{ y: [0, -6, 0] }}
+              transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
               onMouseMove={handleCardMove}
               onMouseLeave={handleCardLeave}
+              onTouchMove={handleCardTouch}
+              onTouchEnd={handleCardLeave}
               style={{ rotateX: smoothRotateX, rotateY: smoothRotateY }}
-              className="relative rounded-3xl border border-[#e6e2d8] bg-white p-6 sm:p-8 shadow-[0_30px_80px_-20px_rgba(17,22,34,0.16)]"
+              className="relative overflow-hidden rounded-3xl border border-[#e6e2d8] bg-white p-6 sm:p-8 shadow-[0_30px_80px_-20px_rgba(17,22,34,0.16)]"
             >
               {/* Top Card Header */}
               <div className="flex items-center justify-between border-b border-[#e6e2d8] pb-4">
@@ -205,12 +220,13 @@ export function HeroSection({ onOpenRegistration }: HeroSectionProps) {
                     Arixo {edition.city} Conclave
                   </h2>
                 </div>
-                <span className="rounded-full border border-emerald-500/30 bg-emerald-50 px-3 py-1 text-[11px] font-semibold text-emerald-700">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-50 px-3 py-1 text-[11px] font-semibold text-emerald-700">
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
                   Live Allocation
                 </span>
               </div>
 
-              {/* Embedded Luxury Stage & Trophy Preview */}
+              {/* Embedded Luxury Stage Preview */}
               <div className="relative mt-5 h-48 w-full overflow-hidden rounded-2xl border border-[#e6e2d8]">
                 <Image
                   src="/images/hero-stage.jpg"
@@ -268,13 +284,14 @@ export function HeroSection({ onOpenRegistration }: HeroSectionProps) {
               </div>
 
               {/* Quick Card Action */}
-              <button
+              <motion.button
+                whileTap={{ scale: 0.97 }}
                 onClick={() => onOpenRegistration("delegate", `${edition.city} Summit Pass`)}
                 className="mt-6 flex w-full items-center justify-between rounded-xl bg-[#111622] px-4 py-3.5 text-xs font-semibold text-white transition-all hover:bg-[#1f283d] cursor-pointer"
               >
                 <span>Claim Your {edition.city} Executive Pass</span>
                 <ArrowRight className="h-4 w-4 text-[#f5ebd1]" />
-              </button>
+              </motion.button>
             </motion.div>
           </motion.div>
         </div>

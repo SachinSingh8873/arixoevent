@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, PanInfo } from "framer-motion";
 import {
   ArrowRight,
   ChevronLeft,
@@ -21,19 +21,19 @@ const GALLERY_ITEMS = [
     src: "/images/hero-stage.jpg",
     title: "Plenary Keynote Architecture",
     subtitle: "Curved panoramic LED stagecraft & volumetric spotlighting",
-    span: "md:col-span-7 md:row-span-2 min-h-[300px] md:min-h-[420px]",
+    span: "md:col-span-7 md:row-span-2 min-h-[260px] md:min-h-[420px]",
   },
   {
     src: "/images/awards-trophy.jpg",
     title: "The Arixo Obsidian Trophy",
     subtitle: "Sculpted brushed brass & faceted obsidian crystal honour",
-    span: "md:col-span-5 min-h-[200px]",
+    span: "md:col-span-5 min-h-[210px]",
   },
   {
     src: "/images/roundtable-lounge.jpg",
     title: "Sovereign CXO Roundtables",
     subtitle: "Closed-door founder & LP/GP investor salons",
-    span: "md:col-span-5 min-h-[200px]",
+    span: "md:col-span-5 min-h-[210px]",
   },
 ];
 
@@ -57,13 +57,21 @@ export function GalleryTestimonialsFaq({
     return () => clearInterval(t);
   }, [paused]);
 
+  function handleSwipeEnd(_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) {
+    if (info.offset.x < -45) {
+      setTestimonialIdx((prev) => (prev + 1) % TESTIMONIALS.length);
+    } else if (info.offset.x > 45) {
+      setTestimonialIdx((prev) => (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length);
+    }
+  }
+
   const activeTestimonial = TESTIMONIALS[testimonialIdx];
   const topFaqs = FAQS.slice(0, 5);
 
   return (
     <>
       {/* Editorial Stagecraft Gallery */}
-      <section className="relative bg-white py-24 lg:py-28">
+      <section className="relative bg-white py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <StageReveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
@@ -80,16 +88,17 @@ export function GalleryTestimonialsFaq({
             </p>
           </StageReveal>
 
-          <div className="mt-12 grid gap-4 md:grid-cols-12">
+          <div className="mt-10 grid gap-4 md:grid-cols-12">
             {GALLERY_ITEMS.map((item, idx) => (
               <motion.button
                 key={item.src}
                 type="button"
                 onClick={() => setLightbox(item)}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.65, delay: idx * 0.08, ease: LUXURY_EASE }}
+                initial={{ opacity: 0, y: 24, scale: 0.97 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                whileTap={{ scale: 0.98 }}
+                viewport={{ once: true, amount: "some" }}
+                transition={{ duration: 0.55, delay: idx * 0.08, ease: LUXURY_EASE }}
                 className={`group relative overflow-hidden rounded-3xl border border-[#e6e2d8] text-left shadow-md cursor-pointer ${item.span}`}
               >
                 <Image
@@ -99,7 +108,7 @@ export function GalleryTestimonialsFaq({
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#111622]/90 via-[#111622]/25 to-transparent opacity-85 transition-opacity group-hover:opacity-95" />
-                <div className="absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-black/45 text-white opacity-0 backdrop-blur-md transition-all duration-300 group-hover:opacity-100">
+                <div className="absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-black/45 text-white opacity-90 backdrop-blur-md transition-all duration-300 md:opacity-0 md:group-hover:opacity-100">
                   <Expand className="h-4 w-4" />
                 </div>
                 <div className="absolute bottom-5 left-5 right-5">
@@ -112,8 +121,8 @@ export function GalleryTestimonialsFaq({
         </div>
       </section>
 
-      {/* Testimonials Carousel */}
-      <section className="relative border-y border-[#e6e2d8] bg-[#f8f7f3] py-24">
+      {/* Testimonials Carousel (Supports Touch Swipe on Mobile!) */}
+      <section className="relative border-y border-[#e6e2d8] bg-[#f8f7f3] py-20 lg:py-24">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <StageReveal className="text-center">
             <span className="font-mono-tech text-xs uppercase tracking-[0.26em] text-[#9a6c10]">
@@ -122,23 +131,28 @@ export function GalleryTestimonialsFaq({
             <h2 className="font-display mt-3 text-4xl font-semibold text-[#111622] sm:text-5xl">
               Trusted by <span className="italic text-gold-gradient">Founders & Industry Icons</span>
             </h2>
+            <p className="mt-2 text-xs text-[#4b5565] sm:hidden">Swipe card left or right</p>
           </StageReveal>
 
-          <div
+          <motion.div
+            drag="x"
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={0.18}
+            onDragEnd={handleSwipeEnd}
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
-            className="mt-12 relative rounded-3xl border border-[#e6e2d8] bg-white p-7 sm:p-12 shadow-[0_24px_60px_-20px_rgba(17,22,34,0.12)]"
+            className="mt-10 relative rounded-3xl border border-[#e6e2d8] bg-white p-7 sm:p-12 shadow-[0_24px_60px_-20px_rgba(17,22,34,0.12)] touch-pan-y cursor-grab active:cursor-grabbing"
           >
-            <Quote className="h-10 w-10 text-[#b8861e]/35" />
+            <Quote className="h-9 w-9 text-[#b8861e]/35" />
 
             <div className="mt-4 min-h-[140px]">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={testimonialIdx}
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -12 }}
-                  transition={{ duration: 0.4, ease: LUXURY_EASE }}
+                  initial={{ opacity: 0, x: 24 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -24 }}
+                  transition={{ duration: 0.35, ease: LUXURY_EASE }}
                 >
                   <p className="font-display text-2xl leading-relaxed text-[#111622] sm:text-3xl">
                     “{activeTestimonial.quote}”
@@ -174,7 +188,8 @@ export function GalleryTestimonialsFaq({
                 ))}
               </div>
               <div className="flex items-center gap-2">
-                <button
+                <motion.button
+                  whileTap={{ scale: 0.9 }}
                   aria-label="Previous testimonial"
                   onClick={() =>
                     setTestimonialIdx((prev) => (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length)
@@ -182,8 +197,9 @@ export function GalleryTestimonialsFaq({
                   className="flex h-9 w-9 items-center justify-center rounded-full border border-[#e6e2d8] bg-[#f8f7f3] text-[#111622] hover:border-[#b8861e] cursor-pointer"
                 >
                   <ChevronLeft className="h-4 w-4" />
-                </button>
-                <button
+                </motion.button>
+                <motion.button
+                  whileTap={{ scale: 0.9 }}
                   aria-label="Next testimonial"
                   onClick={() =>
                     setTestimonialIdx((prev) => (prev + 1) % TESTIMONIALS.length)
@@ -191,15 +207,15 @@ export function GalleryTestimonialsFaq({
                   className="flex h-9 w-9 items-center justify-center rounded-full border border-[#e6e2d8] bg-[#f8f7f3] text-[#111622] hover:border-[#b8861e] cursor-pointer"
                 >
                   <ChevronRight className="h-4 w-4" />
-                </button>
+                </motion.button>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* FAQ Accordion + Final CTA Banner */}
-      <section id="faq" className="relative bg-white py-24 lg:py-32">
+      <section id="faq" className="relative bg-white py-20 lg:py-32">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
           <StageReveal className="text-center">
             <span className="font-mono-tech text-xs uppercase tracking-[0.26em] text-[#9a6c10]">
@@ -210,17 +226,21 @@ export function GalleryTestimonialsFaq({
             </h2>
           </StageReveal>
 
-          <div className="mt-12 space-y-3">
+          <div className="mt-10 space-y-3">
             {topFaqs.map((item, idx) => {
               const isOpen = openFaq === idx;
               return (
-                <div
+                <motion.div
                   key={item.q}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: "some" }}
+                  transition={{ duration: 0.45, delay: idx * 0.05, ease: LUXURY_EASE }}
                   className="overflow-hidden rounded-2xl border border-[#e6e2d8] bg-white transition-colors hover:border-[#b8861e]/45 shadow-xs"
                 >
                   <button
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left cursor-pointer"
+                    className="flex w-full items-center justify-between gap-4 px-5 py-4 sm:px-6 sm:py-5 text-left cursor-pointer"
                   >
                     <span className="text-sm font-bold text-[#111622] sm:text-base">
                       {item.q}
@@ -239,16 +259,16 @@ export function GalleryTestimonialsFaq({
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.32, ease: LUXURY_EASE }}
+                        transition={{ duration: 0.3, ease: LUXURY_EASE }}
                         className="overflow-hidden"
                       >
-                        <div className="border-t border-[#e6e2d8] px-6 pb-5 pt-3 text-sm leading-relaxed text-[#4b5565]">
+                        <div className="border-t border-[#e6e2d8] px-5 pb-5 pt-3 sm:px-6 text-sm leading-relaxed text-[#4b5565]">
                           {item.a}
                         </div>
                       </motion.div>
                     )}
                   </AnimatePresence>
-                </div>
+                </motion.div>
               );
             })}
           </div>
@@ -263,8 +283,8 @@ export function GalleryTestimonialsFaq({
           </div>
 
           {/* Closing High-Impact CTA Card */}
-          <StageReveal className="mt-16">
-            <div className="relative overflow-hidden rounded-3xl border border-[#e6e2d8] bg-[#f8f7f3] p-8 sm:p-12 text-center shadow-[0_24px_60px_-20px_rgba(17,22,34,0.1)]">
+          <StageReveal className="mt-14">
+            <div className="relative overflow-hidden rounded-3xl border border-[#e6e2d8] bg-[#f8f7f3] p-7 sm:p-12 text-center shadow-[0_24px_60px_-20px_rgba(17,22,34,0.1)]">
               <p className="font-mono-tech relative z-10 text-xs uppercase tracking-[0.26em] text-[#9a6c10]">
                 Limited Cohort · 06 Feb 2027 · New Delhi
               </p>
@@ -313,7 +333,7 @@ export function GalleryTestimonialsFaq({
               >
                 <X className="h-4 w-4" />
               </button>
-              <div className="relative h-[55vh] min-h-[320px] w-full">
+              <div className="relative h-[50vh] min-h-[280px] w-full">
                 <Image src={lightbox.src} alt={lightbox.title} fill className="object-cover" />
               </div>
               <div className="p-5 sm:p-6">

@@ -16,7 +16,7 @@ export const LUXURY_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 export function ScrollProgressBar() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 140,
+    stiffness: 160,
     damping: 24,
     restDelta: 0.001,
   });
@@ -36,18 +36,22 @@ interface StageRevealProps {
   y?: number;
 }
 
+/**
+ * Pure GPU-accelerated reveal (transform + opacity only) so mobile devices
+ * render at a smooth 60fps without blur-filter compositing lag.
+ */
 export function StageReveal({
   children,
   delay = 0,
   className = "",
-  y = 24,
+  y = 22,
 }: StageRevealProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y, filter: "blur(5px)" }}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-      viewport={{ once: true, amount: 0.14 }}
-      transition={{ duration: 0.68, delay, ease: LUXURY_EASE }}
+      initial={{ opacity: 0, y, scale: 0.985 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: "some" }}
+      transition={{ duration: 0.55, delay, ease: LUXURY_EASE }}
       className={className}
     >
       {children}
@@ -61,39 +65,77 @@ interface SpotlightCardProps {
   spotlightColor?: string;
 }
 
+/**
+ * Supports desktop pointer tracking AND mobile touch/tap illumination + spring feedback.
+ */
 export function SpotlightCard({
   children,
   className = "",
-  spotlightColor = "rgba(184, 134, 30, 0.09)",
+  spotlightColor = "rgba(184, 134, 30, 0.11)",
 }: SpotlightCardProps) {
   const mouseX = useMotionValue(-300);
   const mouseY = useMotionValue(-300);
+  const [touchActive, setTouchActive] = useState(false);
 
-  function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
-    const rect = e.currentTarget.getBoundingClientRect();
-    mouseX.set(e.clientX - rect.left);
-    mouseY.set(e.clientY - rect.top);
+  function updateCoords(clientX: number, clientY: number, el: HTMLDivElement) {
+    const rect = el.getBoundingClientRect();
+    mouseX.set(clientX - rect.left);
+    mouseY.set(clientY - rect.top);
   }
 
-  function handleMouseLeave() {
+  function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
+    updateCoords(e.clientX, e.clientY, e.currentTarget);
+  }
+
+  function handleTouchStart(e: React.TouchEvent<HTMLDivElement>) {
+    const touch = e.touches[0];
+    if (!touch) return;
+    setTouchActive(true);
+    updateCoords(touch.clientX, touch.clientY, e.currentTarget);
+  }
+
+  function handleTouchMove(e: React.TouchEvent<HTMLDivElement>) {
+    const touch = e.touches[0];
+    if (!touch) return;
+    updateCoords(touch.clientX, touch.clientY, e.currentTarget);
+  }
+
+  function handleLeave() {
+    setTouchActive(false);
     mouseX.set(-300);
     mouseY.set(-300);
   }
 
-  const background = useMotionTemplate`radial-gradient(420px circle at ${mouseX}px ${mouseY}px, ${spotlightColor}, transparent 75%)`;
+  const background = useMotionTemplate`radial-gradient(360px circle at ${mouseX}px ${mouseY}px, ${spotlightColor}, transparent 75%)`;
 
   return (
-    <div
+    <motion.div
       onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className={`group relative overflow-hidden rounded-2xl border border-[#e6e2d8] bg-white shadow-[0_14px_38px_-16px_rgba(17,22,34,0.08)] transition-all duration-300 hover:border-[#b8861e]/45 hover:shadow-[0_22px_50px_-16px_rgba(17,22,34,0.14)] ${className}`}
+      onMouseLeave={handleLeave}
+      onTouchStart={handleTouchStart}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleLeave}
+      whileTap={{ scale: 0.985 }}
+      transition={{ type: "spring", stiffness: 360, damping: 26 }}
+      className={`group relative overflow-hidden rounded-2xl border border-[#e6e2d8] bg-white shadow-[0_14px_38px_-16px_rgba(17,22,34,0.08)] transition-all duration-300 hover:border-[#b8861e]/45 hover:shadow-[0_22px_50px_-16px_rgba(17,22,34,0.14)] active:border-[#b8861e]/60 ${className}`}
     >
+      {/* Pointer & Touch Spotlight Layer */}
       <motion.div
-        className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        className={`pointer-events-none absolute -inset-px rounded-2xl transition-opacity duration-300 ${
+          touchActive ? "opacity-100" : "opacity-0 group-hover:opacity-100"
+        }`}
         style={{ background }}
       />
+      {/* Subtle Mobile Viewport Gold Top-Edge Sheen */}
+      <motion.div
+        initial={{ scaleX: 0, opacity: 0 }}
+        whileInView={{ scaleX: 1, opacity: 1 }}
+        viewport={{ once: true, amount: "some" }}
+        transition={{ duration: 0.8, ease: LUXURY_EASE }}
+        className="pointer-events-none absolute top-0 left-4 right-4 h-[2px] origin-left bg-gradient-to-r from-transparent via-[#d4a63a]/55 to-transparent md:opacity-0 md:group-hover:opacity-100"
+      />
       <div className="relative z-10 h-full">{children}</div>
-    </div>
+    </motion.div>
   );
 }
 
@@ -145,10 +187,21 @@ export function MagneticButton({
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
       style={{ x: springX, y: springY }}
-      whileTap={{ scale: 0.97 }}
+      whileTap={{ scale: 0.95 }}
+      transition={{ type: "spring", stiffness: 400, damping: 20 }}
       className={`group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-3.5 text-sm tracking-wide transition-shadow duration-300 cursor-pointer ${base} ${className}`}
     >
-      <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent animate-sheen" />
+      {/* Continuous subtle mobile-visible sheen pulse + hover sweep */}
+      <motion.span
+        animate={{ x: ["-140%", "240%"] }}
+        transition={{
+          duration: 3.4,
+          repeat: Infinity,
+          repeatDelay: 2.8,
+          ease: [0.22, 1, 0.36, 1],
+        }}
+        className="pointer-events-none absolute inset-0 w-1/2 -skew-x-20 bg-gradient-to-r from-transparent via-white/25 to-transparent"
+      />
       <span className="relative z-10 inline-flex items-center gap-2">{children}</span>
     </motion.button>
   );
@@ -164,13 +217,13 @@ export function AnimatedCounter({
   suffix?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, { once: true, amount: 0.5 });
+  const isInView = useInView(ref, { once: true, amount: "some" });
   const [display, setDisplay] = useState(0);
 
   useEffect(() => {
     if (!isInView) return;
     const controls = animate(0, value, {
-      duration: 1.6,
+      duration: 1.5,
       ease: [0.16, 1, 0.3, 1],
       onUpdate: (latest) => setDisplay(Math.round(latest)),
     });

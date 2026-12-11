@@ -56,17 +56,16 @@ export function Navbar({ onOpenRegistration }: NavbarProps) {
       {/* Top Countdown & Announcement Strip */}
       <div className="border-b border-[#e6e2d8] bg-[#111622] text-white">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 text-xs sm:px-6">
-          <div className="flex items-center gap-2.5 text-white/90">
-            <span className="inline-flex h-2 w-2 rounded-full bg-[#d4a63a] shadow-[0_0_8px_#d4a63a]" />
+          <div className="flex items-center gap-2 text-white/90">
+            <span className="inline-flex h-2 w-2 animate-pulse rounded-full bg-[#d4a63a]" />
             <span className="font-medium tracking-wide">
-              <strong className="text-[#f5ebd1]">Arixo Summit 2027</strong> · 06 Feb · Bharat
-              Mandapam, New Delhi
+              <strong className="text-[#f5ebd1]">Arixo 2027</strong> · 06 Feb · New Delhi
             </span>
           </div>
 
           <div className="flex items-center gap-3">
             {countdown ? (
-              <div className="font-mono-tech flex items-center gap-1.5 text-[11px] text-[#f5ebd1]">
+              <div className="font-mono-tech flex items-center gap-1 text-[11px] text-[#f5ebd1]">
                 <span className="rounded bg-white/10 px-1.5 py-0.5">{countdown.d}D</span>
                 <span>:</span>
                 <span className="rounded bg-white/10 px-1.5 py-0.5">{countdown.h}H</span>
@@ -98,8 +97,8 @@ export function Navbar({ onOpenRegistration }: NavbarProps) {
       <div className="mx-auto max-w-7xl px-4 pt-3 sm:px-6">
         <motion.nav
           animate={{
-            backgroundColor: scrolled ? "rgba(255, 255, 255, 0.94)" : "rgba(255, 255, 255, 0.84)",
-            borderColor: scrolled ? "rgba(184, 134, 30, 0.35)" : "rgba(230, 226, 216, 0.9)",
+            backgroundColor: scrolled ? "rgba(255, 255, 255, 0.95)" : "rgba(255, 255, 255, 0.86)",
+            borderColor: scrolled ? "rgba(184, 134, 30, 0.38)" : "rgba(230, 226, 216, 0.92)",
           }}
           transition={{ duration: 0.3 }}
           className="flex items-center justify-between rounded-full border px-4 py-2.5 backdrop-blur-xl shadow-[0_14px_38px_-14px_rgba(17,22,34,0.12)] sm:px-6"
@@ -161,7 +160,7 @@ export function Navbar({ onOpenRegistration }: NavbarProps) {
             })}
           </div>
 
-          {/* Right CTA Buttons */}
+          {/* Right Desktop CTA Buttons */}
           <div className="hidden md:flex items-center gap-2.5">
             <button
               onClick={() => onOpenRegistration("sponsor")}
@@ -169,63 +168,100 @@ export function Navbar({ onOpenRegistration }: NavbarProps) {
             >
               Partner With Us
             </button>
-            <button
+            <motion.button
+              whileTap={{ scale: 0.95 }}
               onClick={() => onOpenRegistration("nomination")}
               className="inline-flex items-center gap-1.5 rounded-full border border-[#b8861e]/40 bg-[#f8f7f3] px-4 py-2 text-xs font-semibold text-[#9a6c10] hover:bg-[#f5ebd1] transition-all cursor-pointer"
             >
               <Sparkles className="h-3.5 w-3.5" />
               Nominate Now
-            </button>
-            <button
+            </motion.button>
+            <motion.button
+              whileTap={{ scale: 0.95 }}
               onClick={() => onOpenRegistration("delegate")}
               className="inline-flex items-center gap-1.5 rounded-full bg-[#111622] px-4 py-2 text-xs font-bold text-white shadow-md hover:bg-[#1d2538] transition-all cursor-pointer"
             >
               Reserve Seat
-            </button>
+            </motion.button>
           </div>
 
-          {/* Mobile Hamburger */}
-          <button
-            aria-label="Toggle Menu"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#e6e2d8] bg-[#f8f7f3] text-[#111622] lg:hidden cursor-pointer"
-          >
-            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-          </button>
+          {/* Mobile Quick Nominate + Hamburger */}
+          <div className="flex items-center gap-2 lg:hidden">
+            <motion.button
+              whileTap={{ scale: 0.94 }}
+              onClick={() => onOpenRegistration("nomination")}
+              className="rounded-full bg-gradient-to-r from-[#c99626] to-[#9a6c10] px-3 py-1.5 text-[11px] font-bold text-white shadow-xs md:hidden"
+            >
+              Nominate
+            </motion.button>
+            <motion.button
+              whileTap={{ scale: 0.9 }}
+              aria-label="Toggle Menu"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#e6e2d8] bg-[#f8f7f3] text-[#111622] cursor-pointer"
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={mobileOpen ? "close" : "open"}
+                  initial={{ rotate: -90, opacity: 0 }}
+                  animate={{ rotate: 0, opacity: 1 }}
+                  exit={{ rotate: 90, opacity: 0 }}
+                  transition={{ duration: 0.18 }}
+                >
+                  {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+                </motion.span>
+              </AnimatePresence>
+            </motion.button>
+          </div>
         </motion.nav>
 
-        {/* Mobile Drawer */}
+        {/* Staggered Animated Mobile Drawer */}
         <AnimatePresence>
           {mobileOpen && (
             <motion.div
-              initial={{ opacity: 0, y: -12, scale: 0.98 }}
+              initial={{ opacity: 0, y: -14, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -12, scale: 0.98 }}
-              transition={{ duration: 0.25, ease: LUXURY_EASE }}
-              className="mt-2 rounded-2xl border border-[#e6e2d8] bg-white/98 p-5 backdrop-blur-2xl shadow-xl lg:hidden"
+              exit={{ opacity: 0, y: -12, scale: 0.97 }}
+              transition={{ duration: 0.28, ease: LUXURY_EASE }}
+              className="mt-2 rounded-3xl border border-[#e6e2d8] bg-white/98 p-5 backdrop-blur-2xl shadow-2xl lg:hidden"
             >
-              <div className="flex flex-col gap-2">
-                {NAV_LINKS.map((item) => (
-                  <Link
+              <div className="flex flex-col gap-1.5">
+                {NAV_LINKS.map((item, idx) => (
+                  <motion.div
                     key={item.href}
-                    href={item.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="rounded-xl px-3 py-2 text-sm font-semibold text-[#111622] hover:bg-[#f8f7f3]"
+                    initial={{ opacity: 0, x: -14 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.24, delay: idx * 0.04, ease: LUXURY_EASE }}
                   >
-                    {item.label}
-                  </Link>
+                    <Link
+                      href={item.href}
+                      onClick={() => setMobileOpen(false)}
+                      className="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold text-[#111622] active:bg-[#f8f7f3] hover:bg-[#f8f7f3]"
+                    >
+                      <span>{item.label}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5 text-[#b8861e]" />
+                    </Link>
+                  </motion.div>
                 ))}
-                <div className="mt-2 grid grid-cols-2 gap-2 border-t border-[#e6e2d8] pt-4">
-                  <button
+
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.28, delay: 0.2, ease: LUXURY_EASE }}
+                  className="mt-3 grid grid-cols-2 gap-2.5 border-t border-[#e6e2d8] pt-4"
+                >
+                  <motion.button
+                    whileTap={{ scale: 0.96 }}
                     onClick={() => {
                       setMobileOpen(false);
                       onOpenRegistration("nomination");
                     }}
-                    className="rounded-full border border-[#b8861e]/40 bg-[#f8f7f3] py-2.5 text-xs font-semibold text-[#9a6c10]"
+                    className="rounded-full border border-[#b8861e]/40 bg-[#f8f7f3] py-2.5 text-xs font-bold text-[#9a6c10]"
                   >
                     Nominate Brand
-                  </button>
-                  <button
+                  </motion.button>
+                  <motion.button
+                    whileTap={{ scale: 0.96 }}
                     onClick={() => {
                       setMobileOpen(false);
                       onOpenRegistration("delegate");
@@ -233,8 +269,8 @@ export function Navbar({ onOpenRegistration }: NavbarProps) {
                     className="rounded-full bg-[#111622] py-2.5 text-xs font-bold text-white"
                   >
                     Reserve Seat
-                  </button>
-                </div>
+                  </motion.button>
+                </motion.div>
               </div>
             </motion.div>
           )}
