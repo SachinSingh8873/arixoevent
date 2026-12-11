@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { CheckCircle2, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 import { SITE_CONFIG, getWhatsAppUrl } from "@/data/arixoData";
-import { MagneticButton, SpotlightCard, StageReveal } from "./MotionPrimitives";
+import { HeroStageBackdrop, MagneticButton, SpotlightCard, StageReveal } from "./MotionPrimitives";
 import { SiteChrome } from "./SiteChrome";
 
 export function ContactContent() {
@@ -13,19 +13,45 @@ export function ContactContent() {
   const [phone, setPhone] = useState("");
   const [topic, setTopic] = useState("Award Nomination & Jury Dossier");
   const [message, setMessage] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [ticketRef, setTicketRef] = useState<string | null>(null);
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const id = Math.floor(100000 + Math.random() * 900000);
-    setTicketRef(`ARX-INQ-${id}`);
+    setSubmitting(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/submissions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          kind: "contact",
+          fullName: name,
+          company,
+          email,
+          phone,
+          topic,
+          message,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || "Unable to submit inquiry.");
+      }
+      setTicketRef(data.referenceId);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
     <SiteChrome>
       {() => (
-        <section className="relative bg-white pt-36 pb-24 lg:pt-44 lg:pb-32">
-          <div className="pointer-events-none absolute inset-0 bg-stage-grid opacity-70" />
+        <section className="relative overflow-hidden bg-white pt-36 pb-24 lg:pt-44 lg:pb-32">
+          <HeroStageBackdrop />
           <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
             <StageReveal className="max-w-3xl">
               <p className="font-mono-tech text-xs uppercase tracking-[0.26em] text-[#9a6c10]">
@@ -247,9 +273,15 @@ export function ContactContent() {
                           />
                         </div>
 
+                        {error && (
+                          <p className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs font-medium text-rose-700">
+                            {error}
+                          </p>
+                        )}
+
                         <MagneticButton type="submit" variant="primary" className="w-full">
                           <Send className="h-4 w-4" />
-                          Submit Executive Inquiry
+                          {submitting ? "Submitting Brief..." : "Submit Executive Inquiry"}
                         </MagneticButton>
                       </form>
                     </>

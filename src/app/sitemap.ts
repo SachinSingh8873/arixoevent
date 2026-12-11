@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE_CONFIG } from "@/data/arixoData";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ["", "/about-us", "/contact", "/faqs"];
+  const routes = ["", "/about-us", "/awards", "/contact", "/faqs"];
   return routes.map((route) => ({
     url: `${SITE_CONFIG.url}${route}`,
     lastModified: "2026-12-12",

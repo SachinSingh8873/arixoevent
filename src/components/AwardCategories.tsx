@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Award, CheckCircle2, Sparkles } from "lucide-react";
 import { AWARD_TRACKS, RegistrationMode } from "@/data/arixoData";
@@ -54,9 +55,8 @@ export function AwardCategories({ onOpenRegistration }: AwardCategoriesProps) {
                     />
                   )}
                   <span
-                    className={`relative z-10 ${
-                      active ? "text-white" : "text-[#4b5565] hover:text-[#111622]"
-                    }`}
+                    className={`relative z-10 ${active ? "text-white" : "text-[#4b5565] hover:text-[#111622]"
+                      }`}
                   >
                     {track.label}
                   </span>
@@ -127,6 +127,15 @@ export function AwardCategories({ onOpenRegistration }: AwardCategoriesProps) {
             </div>
           </motion.div>
         </AnimatePresence>
+
+        <div className="mt-10 text-center">
+          <Link
+            href="/awards"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#9a6c10] hover:underline"
+          >
+            Explore Full Awards Directory & Jury Methodology <ArrowUpRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
       </div>
     </section>
   );

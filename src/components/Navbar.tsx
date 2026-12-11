@@ -11,7 +11,7 @@ import { LUXURY_EASE } from "./MotionPrimitives";
 const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/about-us", label: "About Us" },
-  { href: "/#awards", label: "Awards" },
+  { href: "/awards", label: "Awards" },
   { href: "/faqs", label: "FAQs" },
   { href: "/contact", label: "Contact" },
 ];
@@ -97,11 +97,11 @@ export function Navbar({ onOpenRegistration }: NavbarProps) {
       <div className="mx-auto max-w-7xl px-4 pt-3 sm:px-6">
         <motion.nav
           animate={{
-            backgroundColor: scrolled ? "rgba(255, 255, 255, 0.95)" : "rgba(255, 255, 255, 0.86)",
-            borderColor: scrolled ? "rgba(184, 134, 30, 0.38)" : "rgba(230, 226, 216, 0.92)",
+            backgroundColor: "#ffffff",
+            borderColor: scrolled ? "rgba(184, 134, 30, 0.45)" : "rgba(230, 226, 216, 1)",
           }}
-          transition={{ duration: 0.3 }}
-          className="flex items-center justify-between rounded-full border px-4 py-2.5 backdrop-blur-xl shadow-[0_14px_38px_-14px_rgba(17,22,34,0.12)] sm:px-6"
+          transition={{ duration: 0.25 }}
+          className="flex items-center justify-between rounded-full border bg-white px-4 py-2.5 shadow-[0_14px_38px_-14px_rgba(17,22,34,0.12)] sm:px-6"
         >
           {/* Brand Logo */}
           <Link href="/" className="flex items-center gap-3 group">
@@ -137,8 +137,8 @@ export function Navbar({ onOpenRegistration }: NavbarProps) {
                 item.href === "/"
                   ? pathname === "/"
                   : item.href.startsWith("/#")
-                  ? false
-                  : pathname === item.href;
+                    ? false
+                    : pathname === item.href;
               return (
                 <Link
                   key={item.href}
@@ -219,11 +219,11 @@ export function Navbar({ onOpenRegistration }: NavbarProps) {
         <AnimatePresence>
           {mobileOpen && (
             <motion.div
-              initial={{ opacity: 0, y: -14, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -12, scale: 0.97 }}
-              transition={{ duration: 0.28, ease: LUXURY_EASE }}
-              className="mt-2 rounded-3xl border border-[#e6e2d8] bg-white/98 p-5 backdrop-blur-2xl shadow-2xl lg:hidden"
+              initial={{ opacity: 0, y: -12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.24, ease: LUXURY_EASE }}
+              className="mt-2 rounded-3xl border border-[#e6e2d8] bg-white p-5 shadow-2xl lg:hidden"
             >
               <div className="flex flex-col gap-1.5">
                 {NAV_LINKS.map((item, idx) => (

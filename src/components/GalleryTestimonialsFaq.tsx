@@ -94,9 +94,8 @@ export function GalleryTestimonialsFaq({
                 key={item.src}
                 type="button"
                 onClick={() => setLightbox(item)}
-                initial={{ opacity: 0, y: 24, scale: 0.97 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                whileTap={{ scale: 0.98 }}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: "some" }}
                 transition={{ duration: 0.55, delay: idx * 0.08, ease: LUXURY_EASE }}
                 className={`group relative overflow-hidden rounded-3xl border border-[#e6e2d8] text-left shadow-md cursor-pointer ${item.span}`}
@@ -105,6 +104,7 @@ export function GalleryTestimonialsFaq({
                   src={item.src}
                   alt={item.title}
                   fill
+                  sizes="(max-width: 768px) 100vw, 58vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#111622]/90 via-[#111622]/25 to-transparent opacity-85 transition-opacity group-hover:opacity-95" />
@@ -179,11 +179,10 @@ export function GalleryTestimonialsFaq({
                     key={t.author}
                     aria-label={`Show testimonial ${idx + 1}`}
                     onClick={() => setTestimonialIdx(idx)}
-                    className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                      idx === testimonialIdx
-                        ? "w-8 bg-[#b8861e]"
-                        : "w-2 bg-[#d8d2c5] hover:bg-[#b8861e]/50"
-                    }`}
+                    className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${idx === testimonialIdx
+                      ? "w-8 bg-[#b8861e]"
+                      : "w-2 bg-[#d8d2c5] hover:bg-[#b8861e]/50"
+                      }`}
                   />
                 ))}
               </div>
@@ -334,7 +333,13 @@ export function GalleryTestimonialsFaq({
                 <X className="h-4 w-4" />
               </button>
               <div className="relative h-[50vh] min-h-[280px] w-full">
-                <Image src={lightbox.src} alt={lightbox.title} fill className="object-cover" />
+                <Image
+                  src={lightbox.src}
+                  alt={lightbox.title}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 896px"
+                  className="object-cover"
+                />
               </div>
               <div className="p-5 sm:p-6">
                 <h3 className="text-lg font-bold text-[#111622]">{lightbox.title}</h3>

@@ -122,7 +122,7 @@ export const SUMMIT_EDITIONS: SummitEdition[] = [
     targetIso: "2027-04-18T10:00:00+05:30",
     headline: "High-Conviction Capital Meets Category-Defining Indian Enterprises",
     subheadline:
-      "Closed-door LP/GP roundtables, live Series-A/B pitch spotlights, and the Arixo Asia-Pacific Corporate Honours Gala in India's financial capital.",
+      "Closed-door LP/GP roundtables, live Series-A/B pitch spotlights, and the Arixo National Corporate Honours Gala in India's financial capital.",
     seatsLeft: 64,
     highlightMetric: "80+ Tier-1 VCs & Family Offices",
   },
@@ -173,12 +173,12 @@ export const MARQUEE_INDUSTRIES = [
 ];
 
 export const MARQUEE_FORMATS = [
-  "Arixo Excellence Awards",
-  "Founder–VC Pitch Arena",
-  "Chatham House Roundtables",
-  "Gala Red-Carpet Reception",
-  "Brand Showcase Pavilions",
-  "National Press & Media Desk",
+  "New Delhi · Bharat Mandapam",
+  "Mumbai · Jio World BKC",
+  "Bengaluru · UB City Conclave",
+  "Hyderabad · HITEX Executive Salon",
+  "Pune · Enterprise Tech Forum",
+  "Ahmedabad · FinTech & Industrial Gala",
 ];
 
 export const CORE_SERVICES = [
@@ -348,7 +348,7 @@ export const SPEAKERS_AND_JURY: SpeakerProfile[] = [
     group: "speaker",
     city: "Mumbai",
     topic: "Deploying Patient Capital in Indian DeepTech (2027–2032)",
-    bio: "Leads an early-growth institutional fund backing enterprise AI, semiconductor tooling, and climate infrastructure across India and Southeast Asia.",
+    bio: "Leads an early-growth institutional fund backing enterprise AI, semiconductor tooling, and climate infrastructure across Mumbai, Bengaluru, and New Delhi.",
     initials: "AD",
     accent: "from-amber-100 via-amber-50 to-white",
   },
@@ -384,7 +384,7 @@ export const SPEAKERS_AND_JURY: SpeakerProfile[] = [
     group: "speaker",
     city: "New Delhi",
     topic: "Digital Public Infrastructure & Cross-Border SaaS Corridors",
-    bio: "Advises fintech and enterprise founders on DPI interoperability, data governance, and global market entry.",
+    bio: "Advises fintech and enterprise founders on DPI interoperability, data governance, and pan-India enterprise market scale.",
     initials: "SV",
     accent: "from-emerald-100 via-teal-50 to-white",
   },
@@ -452,7 +452,7 @@ export const SUMMIT_AGENDA: AgendaItem[] = [
     track: "Main Stage",
     title: "Opening Keynote: Building Category-One Indian Brands for 2030",
     description:
-      "Keynote address followed by a fireside dialogue on execution discipline, AI leverage, and global expansion.",
+      "Keynote address followed by a fireside dialogue on execution discipline, AI leverage, and pan-India market expansion.",
     hall: "Plenary Hall A",
   },
   {
@@ -538,10 +538,10 @@ export const TESTIMONIALS = [
   },
   {
     quote:
-      "Winning the Enterprise Innovation Honour at Arixo gave our sales team immediate third-party authority. The jury process was thorough, transparent, and the gala production rivaled international summits.",
+      "Winning the Enterprise Innovation Honour at Arixo gave our sales team immediate third-party authority. The jury process was thorough, transparent, and the gala production rivaled India's finest flagship summits.",
     author: "Dr. Sushmita Mukherjee",
     designation: "Director of Strategy, MedCore Labs",
-    edition: "Asia-Pacific Honours",
+    edition: "Bengaluru Leadership Honours",
   },
   {
     quote:

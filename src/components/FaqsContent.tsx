@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { MessageCircle, Plus, Search } from "lucide-react";
 import { FAQS, SITE_CONFIG, getWhatsAppUrl } from "@/data/arixoData";
-import { LUXURY_EASE, MagneticButton, StageReveal } from "./MotionPrimitives";
+import { HeroStageBackdrop, LUXURY_EASE, MagneticButton, StageReveal } from "./MotionPrimitives";
 import { SiteChrome } from "./SiteChrome";
 
 const CATEGORIES = [
@@ -31,8 +31,8 @@ export function FaqsContent() {
   return (
     <SiteChrome>
       {(onOpenRegistration) => (
-        <section className="relative bg-white pt-36 pb-24 lg:pt-44 lg:pb-32">
-          <div className="pointer-events-none absolute inset-0 bg-stage-grid opacity-70" />
+        <section className="relative overflow-hidden bg-white pt-36 pb-24 lg:pt-44 lg:pb-32">
+          <HeroStageBackdrop />
           <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6">
             <StageReveal className="text-center">
               <p className="font-mono-tech text-xs uppercase tracking-[0.26em] text-[#9a6c10]">

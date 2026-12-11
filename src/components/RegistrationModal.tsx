@@ -60,14 +60,41 @@ function RegistrationModalDialog({
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [company, setCompany] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
 
   const allCategories = AWARD_TRACKS.flatMap((t) => t.categories.map((c) => c.title));
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const randomCode = Math.floor(100000 + Math.random() * 900000);
-    setSubmittedRef(`ARX-2027-${randomCode}`);
+    setSubmitting(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/submissions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          kind: "registration",
+          mode,
+          city,
+          category: mode === "nomination" ? category || allCategories[0] : category,
+          fullName,
+          company,
+          email,
+          phone,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || "Unable to register submission.");
+      }
+      setSubmittedRef(data.referenceId);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -313,11 +340,18 @@ function RegistrationModalDialog({
                 </div>
               </div>
 
+              {error && (
+                <p className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs font-medium text-rose-700">
+                  {error}
+                </p>
+              )}
+
               <button
                 type="submit"
-                className="mt-2 w-full rounded-full bg-gradient-to-r from-[#c99626] via-[#b8861e] to-[#9a6c10] py-3.5 text-xs font-bold tracking-wide text-white shadow-lg hover:brightness-105 transition-all cursor-pointer"
+                disabled={submitting}
+                className="mt-2 w-full rounded-full bg-gradient-to-r from-[#c99626] via-[#b8861e] to-[#9a6c10] py-3.5 text-xs font-bold tracking-wide text-white shadow-lg hover:brightness-105 disabled:opacity-65 transition-all cursor-pointer"
               >
-                Confirm & Generate Arixo Reference ID
+                {submitting ? "Generating Reference ID..." : "Confirm & Generate Arixo Reference ID"}
               </button>
             </form>
           </>

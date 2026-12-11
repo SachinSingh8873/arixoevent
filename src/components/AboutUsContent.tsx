@@ -5,7 +5,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Award, Building2, Compass, ShieldCheck, Users } from "lucide-react";
 import { IMPACT_METRICS, PROCESS_STEPS, SITE_CONFIG, getWhatsAppUrl } from "@/data/arixoData";
-import { AnimatedCounter, MagneticButton, SpotlightCard, StageReveal } from "./MotionPrimitives";
+import {
+  AnimatedCounter,
+  HeroStageBackdrop,
+  MagneticButton,
+  SpotlightCard,
+  StageReveal,
+} from "./MotionPrimitives";
 import { SiteChrome } from "./SiteChrome";
 
 const PILLARS = [
@@ -25,7 +31,7 @@ const PILLARS = [
     icon: Compass,
     title: "Architectural Stagecraft",
     description:
-      "Inspired by global summits, our creative directors engineer custom LED backdrops, lighting cues, and bespoke red-carpet media desks.",
+      "Inspired by India's premier architectural convention venues, our creative directors engineer custom LED backdrops, lighting cues, and bespoke red-carpet media desks.",
   },
   {
     icon: Building2,
@@ -42,7 +48,7 @@ export function AboutUsContent() {
         <>
           {/* Hero Header */}
           <section className="relative overflow-hidden bg-white pt-36 pb-20 lg:pt-44 lg:pb-24">
-            <div className="pointer-events-none absolute inset-0 bg-stage-grid opacity-75" />
+            <HeroStageBackdrop />
             <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
               <StageReveal className="max-w-3xl">
                 <p className="font-mono-tech text-xs uppercase tracking-[0.26em] text-[#9a6c10]">
@@ -71,6 +77,7 @@ export function AboutUsContent() {
                       alt="Arixo Event executive roundtable leadership gathering in India"
                       fill
                       priority
+                      sizes="(max-width: 1024px) 100vw, 50vw"
                       className="object-cover"
                     />
                   </div>

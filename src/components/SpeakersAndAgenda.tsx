@@ -75,9 +75,8 @@ export function SpeakersAndAgenda({ onOpenRegistration }: SpeakersAndAgendaProps
                       />
                     )}
                     <span
-                      className={`relative z-10 ${
-                        active ? "text-[#111622]" : "text-[#4b5565] hover:text-[#111622]"
-                      }`}
+                      className={`relative z-10 ${active ? "text-[#111622]" : "text-[#4b5565] hover:text-[#111622]"
+                        }`}
                     >
                       {tab.label}
                     </span>
@@ -87,17 +86,17 @@ export function SpeakersAndAgenda({ onOpenRegistration }: SpeakersAndAgendaProps
             </div>
           </div>
 
-          <motion.div layout className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            <AnimatePresence mode="popLayout">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={groupFilter}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.3, ease: LUXURY_EASE }}
+              className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
+            >
               {visibleProfiles.map((person) => (
-                <motion.div
-                  layout
-                  key={person.id}
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.35, ease: LUXURY_EASE }}
-                >
+                <div key={person.id}>
                   <SpotlightCard className="h-full p-6 flex flex-col justify-between">
                     <div>
                       <div className="flex items-start justify-between gap-3">
@@ -139,10 +138,10 @@ export function SpeakersAndAgenda({ onOpenRegistration }: SpeakersAndAgendaProps
                       View Executive Bio <ArrowRight className="h-3 w-3" />
                     </button>
                   </SpotlightCard>
-                </motion.div>
+                </div>
               ))}
-            </AnimatePresence>
-          </motion.div>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </section>
 
@@ -215,11 +214,10 @@ export function SpeakersAndAgenda({ onOpenRegistration }: SpeakersAndAgendaProps
             {PASS_TIERS.map((tier, idx) => (
               <StageReveal key={tier.id} delay={idx * 0.08}>
                 <div
-                  className={`relative flex h-full flex-col justify-between rounded-3xl border p-7 sm:p-8 transition-transform duration-300 hover:-translate-y-1 ${
-                    tier.featured
-                      ? "border-[#b8861e] bg-white shadow-[0_24px_64px_-16px_rgba(184,134,30,0.22)]"
-                      : "border-[#e6e2d8] bg-white shadow-[0_14px_38px_-16px_rgba(17,22,34,0.08)]"
-                  }`}
+                  className={`relative flex h-full flex-col justify-between rounded-3xl border p-7 sm:p-8 transition-transform duration-300 hover:-translate-y-1 ${tier.featured
+                    ? "border-[#b8861e] bg-white shadow-[0_24px_64px_-16px_rgba(184,134,30,0.22)]"
+                    : "border-[#e6e2d8] bg-white shadow-[0_14px_38px_-16px_rgba(17,22,34,0.08)]"
+                    }`}
                 >
                   {tier.badge && (
                     <span className="absolute -top-3.5 right-6 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#c99626] to-[#9a6c10] px-3.5 py-1 text-[11px] font-bold text-white shadow-md">
@@ -252,11 +250,10 @@ export function SpeakersAndAgenda({ onOpenRegistration }: SpeakersAndAgendaProps
                   <motion.button
                     whileTap={{ scale: 0.96 }}
                     onClick={() => onOpenRegistration(tier.mode, tier.name)}
-                    className={`mt-8 flex w-full items-center justify-center gap-2 rounded-full py-3.5 text-xs font-bold tracking-wide transition-all cursor-pointer ${
-                      tier.featured
-                        ? "bg-gradient-to-r from-[#c99626] via-[#b8861e] to-[#9a6c10] text-white shadow-[0_10px_28px_-6px_rgba(184,134,30,0.45)] hover:brightness-105"
-                        : "bg-[#111622] text-white hover:bg-[#1e2638]"
-                    }`}
+                    className={`mt-8 flex w-full items-center justify-center gap-2 rounded-full py-3.5 text-xs font-bold tracking-wide transition-all cursor-pointer ${tier.featured
+                      ? "bg-gradient-to-r from-[#c99626] via-[#b8861e] to-[#9a6c10] text-white shadow-[0_10px_28px_-6px_rgba(184,134,30,0.45)] hover:brightness-105"
+                      : "bg-[#111622] text-white hover:bg-[#1e2638]"
+                      }`}
                   >
                     Request {tier.name} <ArrowRight className="h-4 w-4" />
                   </motion.button>

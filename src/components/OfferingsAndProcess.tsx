@@ -49,8 +49,8 @@ export function OfferingsAndProcess({ onOpenRegistration }: OfferingsAndProcessP
               service.id === "awards"
                 ? "nomination"
                 : service.id === "summits"
-                ? "sponsor"
-                : "delegate";
+                  ? "sponsor"
+                  : "delegate";
             return (
               <StageReveal key={service.id} delay={idx * 0.08}>
                 <SpotlightCard className="h-full p-7 sm:p-8">
@@ -107,6 +107,7 @@ export function OfferingsAndProcess({ onOpenRegistration }: OfferingsAndProcessP
                 src="/images/roundtable-lounge.jpg"
                 alt="Arixo Executive Roundtable Lounge"
                 fill
+                sizes="(max-width: 1024px) 100vw, 42vw"
                 className="object-cover transition-transform duration-700 hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#111622]/90 via-transparent to-transparent" />
@@ -125,6 +126,7 @@ export function OfferingsAndProcess({ onOpenRegistration }: OfferingsAndProcessP
                 src="/images/keynote-speaker.jpg"
                 alt="Keynote presentation on Arixo summit stage"
                 fill
+                sizes="(max-width: 1024px) 100vw, 42vw"
                 className="object-cover transition-transform duration-700 hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#111622]/90 via-transparent to-transparent" />
